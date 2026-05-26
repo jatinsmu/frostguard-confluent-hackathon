@@ -1,0 +1,1 @@
+CREATE TABLE fraud_actions ( PRIMARY KEY (merchant_category) NOT ENFORCED ) WITH ('changelog.mode' = 'append') AS SELECT merchant_category, window_time, txn_count, fraud_classification, CAST(response AS STRING) AS raw_response FROM fraud_classified, LATERAL TABLE(AI_RUN_AGENT( frostguard_agent, fraud_classification, merchant_category ));

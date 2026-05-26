@@ -1,0 +1,1 @@
+ALTER TABLE transactions MODIFY (WATERMARK FOR transaction_ts AS transaction_ts - INTERVAL '5' SECOND);
